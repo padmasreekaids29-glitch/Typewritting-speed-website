@@ -1,0 +1,75 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Test - Home</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Typing Speed Test</h1>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="test.html">Typing Test</a>
+                <a href="about.html">About</a>
+                <a href="Result.html">Result</a>
+                <a href="#" id="loginBtn">Login</a>
+                <a href="#" id="logoutBtn" style="display:none;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="home-container">
+        <div class="hero">
+            <h1>Welcome to Typing Speed Test</h1>
+            <p>Measure your typing speed and accuracy. Practice daily and become a typing pro!</p>
+            <a href="test.html"><button class="start-btn">Start Test</button></a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 Typing Speed Test. All rights reserved.</p>
+            <p>Follow us:
+                <a href="#" target="_blank">Facebook</a> |
+                <a href="#" target="_blank">Twitter</a> |
+                <a href="#" target="_blank">Instagram</a>
+            </p>
+        </div>
+
+
+        
+    </footer>
+
+    <!-- Simple Login Script -->
+    <script>
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        loginBtn.addEventListener('click', () => {
+            alert("Logged in successfully!");
+            loginBtn.style.display = 'none';
+            logoutBtn.style.display = 'inline';
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            alert("Logged out successfully!");
+            logoutBtn.style.display = 'none';
+            loginBtn.style.display = 'inline';
+        });
+    </script>
+</body>
+</html>
+
+
+
+

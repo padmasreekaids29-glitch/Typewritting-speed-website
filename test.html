@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypingMaster Pro</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    text-align:center;
+    color:#333;
+}
+.container{
+    background:#fff;
+    padding:20px;
+    margin:50px auto;
+    width:60%;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+textarea{
+    width:90%;
+    height:100px;
+    margin-top:10px;
+    padding:10px;
+    font-size:16px;
+}
+button{
+    margin:10px;
+    padding:10px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    background:#4facfe;
+    color:white;
+}
+#result{
+    font-size:18px;
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>TypingMaster Pro</h1>
+    <p id="text">The quick brown fox jumps over the lazy dog.</p>
+    <textarea id="input" placeholder="Start typing here..."></textarea><br>
+    <button onclick="startTest()">Start</button>
+    <button onclick="endTest()">End</button>
+    <p id="timer">Time: 0 sec</p>
+    <div id="result"></div>
+</div>
+
+<script>
+let startTime, timerInterval;
+
+function startTest(){
+    document.getElementById("input").value = "";
+    startTime = new Date().getTime();
+    timerInterval = setInterval(updateTimer, 1000);
+}
+
+function updateTimer(){
+    let currentTime = new Date().getTime();
+    let seconds = Math.floor((currentTime - startTime)/1000);
+    document.getElementById("timer").innerText = "Time: " + seconds + " sec";
+}
+
+function endTest(){
+    clearInterval(timerInterval);
+    let endTime = new Date().getTime();
+    let totalTime = (endTime - startTime)/1000;
+
+    let typedText = document.getElementById("input").value;
+    let wordCount = typedText.trim().split(" ").length;
+    let wpm = Math.round((wordCount / totalTime) * 60);
+
+    document.getElementById("result").innerHTML =
+        "Words: " + wordCount + "<br>" +
+        "Time: " + totalTime.toFixed(2) + " sec<br>" +
+        "Speed: " + wpm + " WPM";
+}
+</script>
+
+</body>
+</html>

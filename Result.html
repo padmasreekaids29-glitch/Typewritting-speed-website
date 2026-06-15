@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Test - Result</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="test.html">Typing Test</a> |
+        <a href="about.html">About</a>
+    </nav>
+
+    <div class="container">
+        <h1>Your Test Results</h1>
+        <p>Words Typed: <span id="resWords"></span></p>
+        <p>Words Per Minute (WPM): <span id="resWPM"></span></p>
+        <p>Accuracy: <span id="resAccuracy"></span>%</p>
+        <a href="test.html"><button>Try Again</button></a>
+        <a href="index.html"><button>Home</button></a>
+    </div>
+
+    <script>
+        // Fetch results from localStorage
+        const words = localStorage.getItem('words') || 0;
+        const wpm = localStorage.getItem('wpm') || 0;
+        const accuracy = localStorage.getItem('accuracy') || 100;
+
+        document.getElementById('resWords').textContent = words;
+        document.getElementById('resWPM').textContent = wpm;
+        document.getElementById('resAccuracy').textContent = accuracy;
+    </script>
+</body>
+</html>
